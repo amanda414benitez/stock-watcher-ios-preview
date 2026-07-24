@@ -254,6 +254,8 @@ struct BrokerConnection: Codable, Hashable, Identifiable, Sendable {
     let displayName: String
     let status: String
     let lastSyncedAt: String?
+    let environment: String? = nil
+    let externalAccountID: String? = nil
 
     enum CodingKeys: String, CodingKey {
         case id
@@ -262,6 +264,8 @@ struct BrokerConnection: Codable, Hashable, Identifiable, Sendable {
         case displayName = "display_name"
         case status
         case lastSyncedAt = "last_synced_at"
+        case environment
+        case externalAccountID = "external_account_id"
     }
 }
 
@@ -424,11 +428,13 @@ enum WorkspaceRoute: Hashable, Sendable {
 enum SheetDestination: Identifiable, Hashable, Sendable {
     case transaction(UUID?)
     case alert(UUID?, symbol: String)
+    case order(symbol: String)
 
     var id: String {
         switch self {
         case .transaction: "transaction"
         case .alert: "alert"
+        case .order(let symbol): "order-\(symbol)"
         }
     }
 }

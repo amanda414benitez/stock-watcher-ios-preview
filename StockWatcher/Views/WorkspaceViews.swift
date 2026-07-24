@@ -3,6 +3,7 @@ import SwiftUI
 
 struct HoldingsView: View {
     @Environment(WorkspaceStore.self) private var store
+    let openOrder: (String) -> Void
 
     var body: some View {
         ScrollView {
@@ -33,6 +34,11 @@ struct HoldingsView: View {
                             }
                             ProgressView(value: holding.marketValue > 0 ? NSDecimalNumber(decimal: holding.marketValue).doubleValue / max(NSDecimalNumber(decimal: store.portfolioValue).doubleValue, 1) : 0)
                                 .tint(AppTheme.teal)
+                            HStack {
+                                if let url = BrokerHandoff.url(template: BrokerHandoff.default.quoteURLTemplate, symbol: holding.symbol) { Link("Research", destination: url) }
+                                Button("Buy or sell with Alpaca") { openOrder(holding.symbol) }.buttonStyle(.borderedProminent).tint(AppTheme.forest)
+                            }
+                            .font(.caption.weight(.semibold))
                         }
                         .stockWatcherCard()
                     }
@@ -193,6 +199,8 @@ struct AlertsView: View {
 struct MonitorHomeView: View {
     @Environment(WorkspaceStore.self) private var store
     @State private var query = ""
+    @AppStorage("stockwatcher.brokerName") private var brokerName = "Your brokerage"
+    @AppStorage("stockwatcher.brokerBuyURLTemplate") private var brokerBuyURLTemplate = ""
 
     var body: some View {
         List {

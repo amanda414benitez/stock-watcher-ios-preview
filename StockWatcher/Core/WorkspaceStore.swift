@@ -291,14 +291,32 @@ final class WorkspaceStore {
     }
 
     func deleteAccount() async {
+        isSaving = true
+        errorMessage = ""
+        noticeMessage = "Deleting your account and portfolio records…"
+        defer { isSaving = false }
         do {
             try await supabase.rpc("delete_own_account").execute()
+            try? await supabase.auth.signOut()
             resetWorkspace()
             authState = .signedOut
-        } catch { errorMessage = error.localizedDescription }
+        } catch {
+            errorMessage = "Account deletion failed and your account is still active: \(error.localizedDescription)"
+            noticeMessage = ""
+        }
     }
 
     func handleDeepLink(_ url: URL) {
+        if url.host == "broker-callback" {
+            let status = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?.first(where: { $0.name == "broker" })?.value
+            if status == "connected" {
+                noticeMessage = "Alpaca is connected. Orders still require your review and confirmation."
+                Task { await loadWorkspace() }
+            } else {
+                errorMessage = "The Alpaca connection was not completed. You can try again from Settings."
+            }
+            return
+        }
         supabase.auth.handle(url)
     }
 
@@ -470,13 +488,45 @@ final class WorkspaceStore {
 
     func askCopilot(_ question: String, threadID: UUID? = nil) async -> CopilotResponse? {
         do {
-            let response = try await marketClient.copilot(question: question, threadID: threadID)
+            let response = try await marketClient.copilot(question: question, threadID: threadID, selectedSymbol: selectedSymbol)
             await reloadProfessionalRecords()
             return response
         } catch {
             errorMessage = error.localizedDescription
             return nil
         }
+    }
+
+    func startBrokerConnection(environment: String) async -> URL? {
+        errorMessage = ""
+        do {
+            return try await marketClient.brokerAuthorizationURL(environment: environment)
+        } catch {
+            errorMessage = error.localizedDescription
+            return nil
+        }
+    }
+
+    func placeAlpacaOrder(environment: String, symbol: String, side: String, quantity: Double, orderType: String, limitPrice: Double?, confirm: Bool) async -> BrokerOrderResponse? {
+        isSaving = true
+        errorMessage = ""
+        defer { isSaving = false }
+        do {
+            let response = try await marketClient.placeOrder(environment: environment, symbol: symbol, side: side, quantity: quantity, orderType: orderType, limitPrice: limitPrice, confirm: confirm)
+            noticeMessage = "Order submitted to Alpaca with status \(response.order.status ?? \"accepted\"). Check Alpaca for final execution, then record the filled trade in Transactions."
+            return response
+        } catch {
+            errorMessage = error.localizedDescription
+            return nil
+        }
+    }
+
+    func disconnectAlpaca(environment: String) async {
+        do {
+            try await marketClient.disconnectBroker(environment: environment)
+            brokerConnections.removeAll { $0.provider.lowercased() == "alpaca" && ($0.environment ?? "paper") == environment }
+            noticeMessage = "Alpaca \(environment) connection disconnected."
+        } catch { errorMessage = error.localizedDescription }
     }
 
     func addCashEntry(type: String, amount: Double, currency: String, date: String, notes: String) async {

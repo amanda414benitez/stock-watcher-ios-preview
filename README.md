@@ -41,6 +41,19 @@ The app uses the same Supabase tables and row-level security policies as the
 web app. It calls the existing `/api/market`, `/api/fx`, `/api/search`, and
 `/api/ai/respond` endpoints through `BACKEND_BASE_URL`.
 
+Portfolio Copilot is powered by the server-side OpenAI Responses API. The
+native app sends only the Supabase bearer token to the backend; it never stores
+or sends an OpenAI key. Configure `ENABLE_PORTFOLIO_COPILOT=true`,
+`OPENAI_MODEL=gpt-5-mini`, and `OPENAI_API_KEY` on the deployed web backend.
+
+The app provides live market discovery and optional direct Alpaca trading.
+Users connect their own Alpaca paper or live account through the server OAuth
+flow, then review and explicitly confirm buy or sell orders. The iOS app never
+stores Alpaca passwords, access tokens, or brokerage account credentials. An
+accepted order may fill later; users should verify the final status in Alpaca
+and then record the filled transaction in the ledger. The existing broker-link
+setting remains a research-only fallback for other providers.
+
 ## Native behavior
 
 - Five tabs preserve the web workspace areas while adapting layout for iPhone

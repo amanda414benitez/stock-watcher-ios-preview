@@ -55,6 +55,7 @@ struct AppShellView: View {
                 switch destination {
                 case .transaction(let id): TransactionEditorSheet(transactionID: id)
                 case .alert(let id, let symbol): AlertEditorSheet(alertID: id, symbol: symbol)
+                case .order(let symbol): TradeOrderSheet(symbol: symbol)
                 }
             }
             .presentationDetents([.medium, .large])
@@ -74,7 +75,7 @@ struct AppShellView: View {
     private func destination(_ route: WorkspaceRoute) -> some View {
         switch route {
         case .overview: DashboardHomeView(openSheet: { sheet = $0 })
-        case .holdings: HoldingsView()
+        case .holdings: HoldingsView(openOrder: { symbol in sheet = .order(symbol: symbol) })
         case .transactions: TransactionsView(openSheet: { sheet = $0 })
         case .cash, .corporate, .notifications, .dataHealth, .income, .calendar, .integrations, .copilot, .reports:
             ProfessionalModuleView(route: route)
@@ -96,7 +97,7 @@ struct DashboardHomeView: View {
                 VStack(alignment: .leading, spacing: 8) {
                     Text("PORTFOLIO WORKSPACE").font(.caption.weight(.bold)).tracking(2).foregroundStyle(AppTheme.copper)
                     Text("See every position.\nUnderstand every move.").font(.system(size: 34, weight: .bold, design: .rounded)).foregroundStyle(AppTheme.forest)
-                    Text("A calm, global view of what you own, what it cost, and how it is performing—without placing a single trade.").font(.subheadline).foregroundStyle(AppTheme.muted)
+                    Text("A calm, global view of what you own, what it cost, and how it is performing—with optional user-confirmed Alpaca orders.").font(.subheadline).foregroundStyle(AppTheme.muted)
                 }
 
                 if !store.errorMessage.isEmpty { ErrorBanner(message: store.errorMessage) }
@@ -107,6 +108,7 @@ struct DashboardHomeView: View {
                         openSheet(.alert(nil, symbol: store.selectedSymbol))
                     }
                     QuoteCard()
+                    BrokerLinksView(symbol: store.selectedSymbol) { openSheet(.order(symbol: store.selectedSymbol)) }
                 }
 
                 LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 12) {
@@ -172,6 +174,26 @@ private struct QuoteCard: View {
             Text(quote?.provider ?? "Market feed unavailable").font(.caption2).foregroundStyle(AppTheme.muted)
         }
         .stockWatcherCard()
+    }
+}
+
+private struct BrokerLinksView: View {
+    @AppStorage("stockwatcher.brokerBuyURLTemplate") private var brokerBuyURLTemplate = ""
+    let symbol: String
+    let openOrder: () -> Void
+
+    var body: some View {
+        HStack(spacing: 12) {
+            if let url = BrokerHandoff.url(template: BrokerHandoff.default.quoteURLTemplate, symbol: symbol) {
+                Link("Research", destination: url)
+            }
+            Button("Buy or sell with Alpaca", action: openOrder)
+                .buttonStyle(.borderedProminent)
+                .tint(AppTheme.forest)
+            if brokerBuyURLTemplate.isEmpty { Text("Connect Alpaca in Settings, or configure another broker for research-only handoff.").font(.caption).foregroundStyle(AppTheme.muted) }
+        }
+        .font(.subheadline.weight(.semibold))
+        .accessibilityElement(children: .combine)
     }
 }
 

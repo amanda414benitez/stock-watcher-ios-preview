@@ -32,6 +32,28 @@ struct AppConfiguration: Sendable {
     )
 }
 
+struct BrokerHandoff: Sendable {
+    let providerID: String
+    let displayName: String
+    let quoteURLTemplate: String
+    let buyURLTemplate: String
+    let supportsPrefilledSymbol: Bool
+
+    static let `default` = BrokerHandoff(
+        providerID: "custom",
+        displayName: "Your brokerage",
+        quoteURLTemplate: "https://finance.yahoo.com/quote/{symbol}",
+        buyURLTemplate: "",
+        supportsPrefilledSymbol: true
+    )
+
+    static func url(template: String, symbol: String) -> URL? {
+        let value = symbol.trimmingCharacters(in: .whitespacesAndNewlines).uppercased()
+        guard !value.isEmpty, template.contains("{symbol}"), let url = URL(string: template.replacingOccurrences(of: "{symbol}", with: value.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? value)), url.scheme == "https" else { return nil }
+        return url
+    }
+}
+
 enum AppConfigurationError: LocalizedError {
     case missingConfiguration
 

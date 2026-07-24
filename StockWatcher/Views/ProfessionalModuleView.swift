@@ -181,13 +181,13 @@ struct ProfessionalModuleView: View {
 
     private var copilotView: some View {
         VStack(alignment: .leading, spacing: 14) {
-            SectionHeading(title: "Portfolio Copilot", detail: "Explanations grounded in your own ledger. Informational only; no trades are executed.")
+            SectionHeading(title: "Portfolio Copilot", detail: "Powered by an external AI model using your Stock Watcher context. Informational only; no trades are executed.")
             TextEditor(text: $question).frame(minHeight: 120).overlay(RoundedRectangle(cornerRadius: 12).stroke(AppTheme.line)).padding(1)
             Button(busy ? "Analyzing…" : "Ask Copilot") {
                 busy = true
-                Task { let result = await store.askCopilot(question); answer = result?.text ?? ""; busy = false; question = "" }
+                Task { let result = await store.askCopilot(question); if let result { answer = result.text; citations = result.citations; activeThreadID = result.threadID; question = "" }; busy = false }
             }.buttonStyle(.borderedProminent).tint(AppTheme.forest).disabled(question.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || busy)
-            if !answer.isEmpty { VStack(alignment: .leading, spacing: 8) { Text("Generated interpretation").font(.caption.weight(.bold)).foregroundStyle(AppTheme.copper); Text(answer).font(.body); Text("Sources: transaction ledger, cash ledger, income records, and current calculation context.").font(.caption).foregroundStyle(AppTheme.muted) }.stockWatcherCard() }
+            if !answer.isEmpty { VStack(alignment: .leading, spacing: 8) { Text("AI-generated interpretation").font(.caption.weight(.bold)).foregroundStyle(AppTheme.copper); Text(answer).font(.body); Text("Sources: \(citations.isEmpty ? "Stock Watcher portfolio context" : citations.joined(separator: " · ")).").font(.caption).foregroundStyle(AppTheme.muted) }.stockWatcherCard() }
             SectionHeading(title: "Conversation history", detail: "Saved privately to your account")
             ForEach(store.threads) { thread in RecordRow(title: thread.title, detail: "\(store.messages.filter { $0.threadID == thread.id }.count) messages") { Task { await store.deleteRecord(table: "ai_threads", id: thread.id) } } }
         }
@@ -195,7 +195,7 @@ struct ProfessionalModuleView: View {
 
     private var copilotChatView: some View {
         VStack(alignment: .leading, spacing: 14) {
-            SectionHeading(title: "Portfolio Copilot", detail: "Explanations grounded in your own ledger. Informational only; no trades are executed.")
+            SectionHeading(title: "Portfolio Copilot", detail: "Powered by an external AI model using your Stock Watcher context. Informational only; no trades are executed.")
 
             if !conversationMessages.isEmpty {
                 VStack(alignment: .leading, spacing: 12) {

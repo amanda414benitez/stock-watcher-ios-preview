@@ -4,12 +4,17 @@ import UniformTypeIdentifiers
 
 struct SettingsView: View {
     @Environment(WorkspaceStore.self) private var store
+    @Environment(\.openURL) private var openURL
     @State private var name = ""
     @State private var showingCSVImporter = false
     @State private var importResult: CSVImportResult?
     @State private var showingDeleteConfirmation = false
+    @State private var deleteConfirmationText = ""
     @State private var newPassword = ""
     @State private var confirmPassword = ""
+    @State private var brokerEnvironment = "paper"
+    @AppStorage("stockwatcher.brokerName") private var brokerName = "Your brokerage"
+    @AppStorage("stockwatcher.brokerBuyURLTemplate") private var brokerBuyURLTemplate = ""
 
     var body: some View {
         Form {
@@ -59,7 +64,8 @@ struct SettingsView: View {
                 }
                 .disabled(store.isSaving || newPassword.isEmpty || confirmPassword.isEmpty)
                 Button("Sign out", role: .destructive) { Task { await store.signOut() } }
-                Button("Permanently delete account", role: .destructive) { showingDeleteConfirmation = true }
+                Button(store.isSaving ? "Deleting account…" : "Permanently delete account", role: .destructive) { deleteConfirmationText = ""; showingDeleteConfirmation = true }
+                    .disabled(store.isSaving)
             }
 
             Section("Connected sign-in methods") {
@@ -75,8 +81,33 @@ struct SettingsView: View {
                 }
             }
 
+            Section("Broker trading") {
+                Text("Connect your own Alpaca account to send explicit buy or sell orders. Stock Watcher never receives your brokerage password, holds money, or records a trade until you add the filled transaction.")
+                    .font(.footnote).foregroundStyle(AppTheme.muted)
+                Picker("Account to connect", selection: $brokerEnvironment) { Text("Paper trading (recommended)").tag("paper"); Text("Live trading").tag("live") }
+                Button("Connect Alpaca") {
+                    Task {
+                        if let url = await store.startBrokerConnection(environment: brokerEnvironment) { openURL(url) }
+                    }
+                }
+                ForEach(store.brokerConnections.filter { $0.provider.lowercased() == "alpaca" }) { connection in
+                    HStack {
+                        Label("\(connection.displayName) · \(connection.status)", systemImage: connection.status == "connected" ? "checkmark.shield.fill" : "exclamationmark.shield")
+                            .foregroundStyle(connection.status == "connected" ? AppTheme.green : AppTheme.muted)
+                        Spacer()
+                        if let environment = connection.environment { Button("Disconnect", role: .destructive) { Task { await store.disconnectAlpaca(environment: environment) } } }
+                    }
+                }
+                TextField("Broker name", text: $brokerName)
+                TextField("Buy URL template", text: $brokerBuyURLTemplate)
+                    .keyboardType(.URL)
+                    .textInputAutocapitalization(.never)
+                Text("Use an HTTPS link containing {symbol}, for example https://your-broker.example/stocks/{symbol}. Leave it blank to use Research only.")
+                    .font(.caption).foregroundStyle(AppTheme.muted)
+            }
+
             Section {
-                Text("Stock Watcher is informational portfolio tracking. It does not execute trades or provide investment advice. Quotes and FX rates may be delayed or unavailable.")
+                Text("Stock Watcher is portfolio tracking with optional user-confirmed Alpaca order submission. It is not a brokerage or investment adviser. Quotes and FX rates may be delayed or unavailable.")
                     .font(.footnote).foregroundStyle(AppTheme.muted)
             }
         }
@@ -90,9 +121,18 @@ struct SettingsView: View {
             defer { url.stopAccessingSecurityScopedResource() }
             if let data = try? Data(contentsOf: url) { importResult = CSVTransactionImporter.parse(data, existing: store.transactions) }
         }
-        .confirmationDialog("Delete your account and every portfolio record? This cannot be undone.", isPresented: $showingDeleteConfirmation, titleVisibility: .visible) {
-            Button("Delete account", role: .destructive) { Task { await store.deleteAccount() } }
+        .alert("Permanently delete account?", isPresented: $showingDeleteConfirmation) {
+            TextField("Type DELETE to confirm", text: $deleteConfirmationText)
+            Button("Delete account", role: .destructive) {
+                guard deleteConfirmationText == "DELETE" else {
+                    store.errorMessage = "Type DELETE exactly to confirm account deletion. Nothing was changed."
+                    return
+                }
+                Task { await store.deleteAccount() }
+            }
             Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("This permanently deletes your account and portfolio records. This cannot be undone.")
         }
     }
 }
