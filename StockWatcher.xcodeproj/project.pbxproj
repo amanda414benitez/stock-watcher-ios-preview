@@ -27,6 +27,10 @@
 		A10000010000000000000019 /* Supabase in Frameworks */ = {isa = PBXBuildFile; productRef = C10000010000000000000001 /* Supabase */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		F70000010000000000000001 /* PBXContainerItemProxy */ = {isa = PBXContainerItemProxy; containerPortal = A20000010000000000000001 /* Project object */; proxyType = 1; remoteGlobalID = F10000010000000000000001 /* StockWatcher */; remoteInfo = StockWatcher; };
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
 		B10000010000000000000001 /* StockWatcherApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StockWatcherApp.swift; sourceTree = "<group>"; };
 		B10000010000000000000002 /* AppConfiguration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppConfiguration.swift; sourceTree = "<group>"; };
@@ -71,7 +75,7 @@
 
 /* Begin PBXNativeTarget section */
 		F10000010000000000000001 /* StockWatcher */ = {isa = PBXNativeTarget; buildConfigurationList = F20000010000000000000001 /* Build configuration list for StockWatcher */; buildPhases = (F30000010000000000000001 /* Sources */, D10000010000000000000001 /* Frameworks */, F30000010000000000000003 /* Resources */,); buildRules = (); dependencies = (); name = StockWatcher; packageProductDependencies = (C10000010000000000000001 /* Supabase */,); productName = StockWatcher; productReference = B10000010000000000000019 /* StockWatcher.app */; productType = "com.apple.product-type.application"; };
-		F10000010000000000000002 /* StockWatcherTests */ = {isa = PBXNativeTarget; buildConfigurationList = F20000010000000000000002 /* Build configuration list for StockWatcherTests */; buildPhases = (F30000010000000000000002 /* Test Sources */, D10000010000000000000002 /* Test Frameworks */,); buildRules = (); dependencies = (); name = StockWatcherTests; productName = StockWatcherTests; productReference = B10000010000000000000020 /* StockWatcherTests.xctest */; productType = "com.apple.product-type.bundle.unit-test"; };
+		F10000010000000000000002 /* StockWatcherTests */ = {isa = PBXNativeTarget; buildConfigurationList = F20000010000000000000002 /* Build configuration list for StockWatcherTests */; buildPhases = (F30000010000000000000002 /* Test Sources */, D10000010000000000000002 /* Test Frameworks */,); buildRules = (); dependencies = (F80000010000000000000001 /* StockWatcher target dependency */,); name = StockWatcherTests; productName = StockWatcherTests; productReference = B10000010000000000000020 /* StockWatcherTests.xctest */; productType = "com.apple.product-type.bundle.unit-test"; };
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -81,6 +85,10 @@
 /* Begin PBXResourcesBuildPhase section */
 		F30000010000000000000003 /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
 /* End PBXResourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		F80000010000000000000001 /* StockWatcher target dependency */ = {isa = PBXTargetDependency; target = F10000010000000000000001 /* StockWatcher */; targetProxy = F70000010000000000000001 /* PBXContainerItemProxy */; };
+/* End PBXTargetDependency section */
 
 /* Begin PBXBuildPhase section */
 		F30000010000000000000001 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (A10000010000000000000001, A10000010000000000000002, A10000010000000000000003, A10000010000000000000004, A10000010000000000000005, A10000010000000000000006, A10000010000000000000007, A10000010000000000000008, A10000010000000000000009, A10000010000000000000010, A10000010000000000000011, A10000010000000000000012, A10000010000000000000013, A10000010000000000000014, A10000010000000000000015, A10000010000000000000016,); runOnlyForDeploymentPostprocessing = 0; };
