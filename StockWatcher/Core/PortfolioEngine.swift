@@ -74,7 +74,7 @@ enum PortfolioEngine {
             guard quantity > decimal(0.0000000001) else { return nil }
             let cost = position.lots.reduce(0) { $0 + ($1.quantity * $1.unitCost) }
             let quote = quotes[position.symbol]
-            let current = decimal(quote?.price ?? (quantity > 0 ? cost / quantity : 0))
+            let current = quote.map { decimal($0.price) } ?? (quantity > 0 ? cost / quantity : 0)
             let marketValue = current * quantity
             let unrealized = marketValue - cost
             let dayChange = quote.map { decimal($0.price - $0.previousClose) * quantity } ?? 0
