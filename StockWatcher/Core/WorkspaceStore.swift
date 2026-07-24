@@ -177,7 +177,7 @@ final class WorkspaceStore {
         }
 
         if authListener == nil {
-            authListener = Task { [weak self] in
+            authListener = Task { @MainActor [weak self] in
                 guard let self else { return }
                 for await (_, session) in await self.supabase.auth.authStateChanges {
                     guard !Task.isCancelled else { return }
@@ -210,10 +210,10 @@ final class WorkspaceStore {
 
     func signIn(email: String, password: String) async {
         await performAuth {
-            let response = try await supabase.auth.signIn(email: email.trimmingCharacters(in: .whitespacesAndNewlines).lowercased(), password: password)
+            let response = try await self.supabase.auth.signIn(email: email.trimmingCharacters(in: .whitespacesAndNewlines).lowercased(), password: password)
             let user = response.user
-            authState = .signedIn(SessionUser(id: user.id, email: user.email ?? email, name: user.email?.split(separator: "@").first.map(String.init) ?? "Investor"))
-            await loadWorkspace()
+            self.authState = .signedIn(SessionUser(id: user.id, email: user.email ?? email, name: user.email?.split(separator: "@").first.map(String.init) ?? "Investor"))
+            await self.loadWorkspace()
         }
     }
 
@@ -243,35 +243,35 @@ final class WorkspaceStore {
         guard currentUser != nil else { return }
         await performAuth {
             switch provider {
-            case .google: try await supabase.auth.linkIdentity(provider: .google)
-            case .apple: try await supabase.auth.linkIdentity(provider: .apple)
-            case .facebook: try await supabase.auth.linkIdentity(provider: .facebook)
+            case .google: try await self.supabase.auth.linkIdentity(provider: .google)
+            case .apple: try await self.supabase.auth.linkIdentity(provider: .apple)
+            case .facebook: try await self.supabase.auth.linkIdentity(provider: .facebook)
             }
-            noticeMessage = "\(provider.title) is now connected to this account."
+            self.noticeMessage = "\(provider.title) is now connected to this account."
         }
     }
 
     func signUp(name: String, email: String, password: String) async {
         await performAuth {
-            let response = try await supabase.auth.signUp(
+            let response = try await self.supabase.auth.signUp(
                 email: email.trimmingCharacters(in: .whitespacesAndNewlines).lowercased(),
                 password: password,
                 data: ["full_name": .string(name)],
-                redirectTo: configuration.oauthRedirectURL
+                redirectTo: self.configuration.oauthRedirectURL
             )
             if let session = response.session {
-                authState = .signedIn(SessionUser(id: session.user.id, email: session.user.email ?? email, name: name))
-                await loadWorkspace()
+                self.authState = .signedIn(SessionUser(id: session.user.id, email: session.user.email ?? email, name: name))
+                await self.loadWorkspace()
             } else {
-                noticeMessage = "Check your email to confirm your account, then return to sign in."
+                self.noticeMessage = "Check your email to confirm your account, then return to sign in."
             }
         }
     }
 
     func sendPasswordReset(email: String) async {
         await performAuth {
-            try await supabase.auth.resetPasswordForEmail(email.trimmingCharacters(in: .whitespacesAndNewlines).lowercased(), redirectTo: configuration.passwordResetRedirectURL)
-            noticeMessage = "Password reset instructions were sent if that email belongs to an account."
+            try await self.supabase.auth.resetPasswordForEmail(email.trimmingCharacters(in: .whitespacesAndNewlines).lowercased(), redirectTo: self.configuration.passwordResetRedirectURL)
+            self.noticeMessage = "Password reset instructions were sent if that email belongs to an account."
         }
     }
 
@@ -279,8 +279,8 @@ final class WorkspaceStore {
         isSaving = true
         defer { isSaving = false }
         await performAuth {
-            try await supabase.auth.update(user: UserAttributes(password: password))
-            noticeMessage = "Your password has been updated."
+            try await self.supabase.auth.update(user: UserAttributes(password: password))
+            self.noticeMessage = "Your password has been updated."
         }
     }
 

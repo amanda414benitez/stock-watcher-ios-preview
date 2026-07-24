@@ -69,7 +69,7 @@ enum PortfolioEngine {
             positions[transaction.symbol] = position
         }
 
-        return positions.values.compactMap { position in
+        let holdings: [Holding] = positions.values.compactMap { (position: Position) -> Holding? in
             let quantity = position.lots.reduce(0) { $0 + $1.quantity }
             guard quantity > decimal(0.0000000001) else { return nil }
             let cost = position.lots.reduce(0) { $0 + ($1.quantity * $1.unitCost) }
@@ -98,7 +98,7 @@ enum PortfolioEngine {
                 gainPercent: gainPercent
             )
         }
-        .sorted { $0.marketValue > $1.marketValue }
+        return holdings.sorted { $0.marketValue > $1.marketValue }
     }
 
     static func timeWeightedReturn(periods: [(startValue: Decimal, endValue: Decimal, netFlow: Decimal)]) -> Decimal {

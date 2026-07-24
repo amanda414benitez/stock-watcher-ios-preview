@@ -49,6 +49,7 @@ enum CSVTransactionImporter {
     private static func fingerprint(_ transaction: Transaction) -> String { [transaction.symbol, transaction.side, transaction.date, String(transaction.quantity), String(transaction.price), String(transaction.fee)].joined(separator: "|") }
 }
 
+@MainActor
 enum AccountExporter {
     static func json(store: WorkspaceStore) -> String {
         let export = ExportPayload(profile: store.profile, transactions: store.transactions, watchlist: store.watchlist, alerts: store.alerts, dividends: store.dividends, earnings: store.earnings, cash: store.cashEntries, corporateActions: store.corporateActions)
