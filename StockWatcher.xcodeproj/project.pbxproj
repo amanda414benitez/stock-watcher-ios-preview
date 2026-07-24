@@ -1,0 +1,117 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A10000010000000000000001 /* StockWatcherApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000010000000000000001 /* StockWatcherApp.swift */; };
+		A10000010000000000000002 /* AppConfiguration.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000010000000000000002 /* AppConfiguration.swift */; };
+		A10000010000000000000003 /* AppTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000010000000000000003 /* AppTheme.swift */; };
+		A10000010000000000000004 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000010000000000000004 /* Models.swift */; };
+		A10000010000000000000005 /* PortfolioEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000010000000000000005 /* PortfolioEngine.swift */; };
+		A10000010000000000000006 /* MarketAPIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000010000000000000006 /* MarketAPIClient.swift */; };
+		A10000010000000000000007 /* WorkspaceStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000010000000000000007 /* WorkspaceStore.swift */; };
+		A10000010000000000000008 /* ImportExport.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000010000000000000008 /* ImportExport.swift */; };
+		A10000010000000000000009 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000010000000000000009 /* Components.swift */; };
+		A10000010000000000000010 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000010000000000000010 /* RootView.swift */; };
+		A10000010000000000000011 /* AuthView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000010000000000000011 /* AuthView.swift */; };
+		A10000010000000000000012 /* AppShellView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000010000000000000012 /* AppShellView.swift */; };
+		A10000010000000000000013 /* WorkspaceViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000010000000000000013 /* WorkspaceViews.swift */; };
+		A10000010000000000000014 /* EditorSheets.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000010000000000000014 /* EditorSheets.swift */; };
+		A10000010000000000000015 /* ProfessionalModuleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000010000000000000015 /* ProfessionalModuleView.swift */; };
+		A10000010000000000000016 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000010000000000000016 /* SettingsView.swift */; };
+		A10000010000000000000017 /* PortfolioEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000010000000000000017 /* PortfolioEngineTests.swift */; };
+		A10000010000000000000018 /* ImportExportTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000010000000000000018 /* ImportExportTests.swift */; };
+		A10000010000000000000019 /* Supabase in Frameworks */ = {isa = PBXBuildFile; productRef = C10000010000000000000001 /* Supabase */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		B10000010000000000000001 /* StockWatcherApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StockWatcherApp.swift; sourceTree = "<group>"; };
+		B10000010000000000000002 /* AppConfiguration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppConfiguration.swift; sourceTree = "<group>"; };
+		B10000010000000000000003 /* AppTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppTheme.swift; sourceTree = "<group>"; };
+		B10000010000000000000004 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		B10000010000000000000005 /* PortfolioEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortfolioEngine.swift; sourceTree = "<group>"; };
+		B10000010000000000000006 /* MarketAPIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarketAPIClient.swift; sourceTree = "<group>"; };
+		B10000010000000000000007 /* WorkspaceStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkspaceStore.swift; sourceTree = "<group>"; };
+		B10000010000000000000008 /* ImportExport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportExport.swift; sourceTree = "<group>"; };
+		B10000010000000000000009 /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
+		B10000010000000000000010 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		B10000010000000000000011 /* AuthView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthView.swift; sourceTree = "<group>"; };
+		B10000010000000000000012 /* AppShellView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppShellView.swift; sourceTree = "<group>"; };
+		B10000010000000000000013 /* WorkspaceViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkspaceViews.swift; sourceTree = "<group>"; };
+		B10000010000000000000014 /* EditorSheets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorSheets.swift; sourceTree = "<group>"; };
+		B10000010000000000000015 /* ProfessionalModuleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfessionalModuleView.swift; sourceTree = "<group>"; };
+		B10000010000000000000016 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		B10000010000000000000017 /* PortfolioEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortfolioEngineTests.swift; sourceTree = "<group>"; };
+		B10000010000000000000018 /* ImportExportTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportExportTests.swift; sourceTree = "<group>"; };
+		B10000010000000000000019 /* StockWatcher.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = StockWatcher.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B10000010000000000000020 /* StockWatcherTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = StockWatcherTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		B10000010000000000000021 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		B10000010000000000000022 /* Debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Debug.xcconfig; sourceTree = "<group>"; };
+		B10000010000000000000023 /* Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Release.xcconfig; sourceTree = "<group>"; };
+		B10000010000000000000024 /* Staging.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Staging.xcconfig; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		D10000010000000000000001 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (A10000010000000000000019 /* Supabase in Frameworks */,); runOnlyForDeploymentPostprocessing = 0; };
+		D10000010000000000000002 /* Test Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		E10000010000000000000001 = {isa = PBXGroup; children = (E10000010000000000000002, E10000010000000000000003, E10000010000000000000004, E10000010000000000000005,); sourceTree = "<group>"; };
+		E10000010000000000000002 /* StockWatcher */ = {isa = PBXGroup; children = (B10000010000000000000001, E10000010000000000000006, E10000010000000000000007, B10000010000000000000021,); path = StockWatcher; sourceTree = "<group>"; };
+		E10000010000000000000003 /* StockWatcherTests */ = {isa = PBXGroup; children = (B10000010000000000000017, B10000010000000000000018,); path = StockWatcherTests; sourceTree = "<group>"; };
+		E10000010000000000000004 /* Products */ = {isa = PBXGroup; children = (B10000010000000000000019, B10000010000000000000020,); name = Products; sourceTree = "<group>"; };
+		E10000010000000000000005 /* Config */ = {isa = PBXGroup; children = (B10000010000000000000022, B10000010000000000000023, B10000010000000000000024,); path = Config; sourceTree = "<group>"; };
+		E10000010000000000000006 /* Core */ = {isa = PBXGroup; children = (B10000010000000000000002, B10000010000000000000003, B10000010000000000000004, B10000010000000000000005, B10000010000000000000006, B10000010000000000000007, B10000010000000000000008,); path = Core; sourceTree = "<group>"; };
+		E10000010000000000000007 /* Views */ = {isa = PBXGroup; children = (B10000010000000000000009, B10000010000000000000010, B10000010000000000000011, B10000010000000000000012, B10000010000000000000013, B10000010000000000000014, B10000010000000000000015, B10000010000000000000016,); path = Views; sourceTree = "<group>"; };
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		F10000010000000000000001 /* StockWatcher */ = {isa = PBXNativeTarget; buildConfigurationList = F20000010000000000000001 /* Build configuration list for StockWatcher */; buildPhases = (F30000010000000000000001 /* Sources */, D10000010000000000000001 /* Frameworks */, F30000010000000000000003 /* Resources */,); buildRules = (); dependencies = (); name = StockWatcher; packageProductDependencies = (C10000010000000000000001 /* Supabase */,); productName = StockWatcher; productReference = B10000010000000000000019 /* StockWatcher.app */; productType = "com.apple.product-type.application"; };
+		F10000010000000000000002 /* StockWatcherTests */ = {isa = PBXNativeTarget; buildConfigurationList = F20000010000000000000002 /* Build configuration list for StockWatcherTests */; buildPhases = (F30000010000000000000002 /* Test Sources */, D10000010000000000000002 /* Test Frameworks */,); buildRules = (); dependencies = (); name = StockWatcherTests; productName = StockWatcherTests; productReference = B10000010000000000000020 /* StockWatcherTests.xctest */; productType = "com.apple.product-type.bundle.unit-test"; };
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A20000010000000000000001 /* Project object */ = {isa = PBXProject; attributes = { LastUpgradeCheck = 1600; TargetAttributes = { F10000010000000000000001 = { CreatedOnToolsVersion = 16.0; }; F10000010000000000000002 = { CreatedOnToolsVersion = 16.0; TestTargetID = F10000010000000000000001; }; }; }; buildConfigurationList = F20000010000000000000003 /* Build configuration list for PBXProject */; compatibilityVersion = "Xcode 15.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, Base,); mainGroup = E10000010000000000000001; packageReferences = (C20000010000000000000001 /* XCRemoteSwiftPackageReference "supabase-swift" */,); productRefGroup = E10000010000000000000004 /* Products */; projectDirPath = ""; projectRoot = ""; targets = (F10000010000000000000001, F10000010000000000000002,); };
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		F30000010000000000000003 /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXBuildPhase section */
+		F30000010000000000000001 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (A10000010000000000000001, A10000010000000000000002, A10000010000000000000003, A10000010000000000000004, A10000010000000000000005, A10000010000000000000006, A10000010000000000000007, A10000010000000000000008, A10000010000000000000009, A10000010000000000000010, A10000010000000000000011, A10000010000000000000012, A10000010000000000000013, A10000010000000000000014, A10000010000000000000015, A10000010000000000000016,); runOnlyForDeploymentPostprocessing = 0; };
+		F30000010000000000000002 /* Test Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (A10000010000000000000017, A10000010000000000000018,); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		F40000010000000000000001 /* Debug */ = {isa = XCBuildConfiguration; baseConfigurationReference = B10000010000000000000022 /* Debug.xcconfig */; buildSettings = { ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; DEFINES_MODULE = YES; ENABLE_PREVIEWS = YES; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = StockWatcher/Info.plist; IPHONEOS_DEPLOYMENT_TARGET = 17.0; PRODUCT_BUNDLE_IDENTIFIER = com.stockwatcher.app; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_EMIT_LOC_STRINGS = YES; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2"; }; name = Debug; };
+		F40000010000000000000002 /* Release */ = {isa = XCBuildConfiguration; baseConfigurationReference = B10000010000000000000023 /* Release.xcconfig */; buildSettings = { ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; DEFINES_MODULE = YES; ENABLE_PREVIEWS = YES; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = StockWatcher/Info.plist; IPHONEOS_DEPLOYMENT_TARGET = 17.0; PRODUCT_BUNDLE_IDENTIFIER = com.stockwatcher.app; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_EMIT_LOC_STRINGS = YES; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2"; }; name = Release; };
+		F40000010000000000000007 /* Staging */ = {isa = XCBuildConfiguration; baseConfigurationReference = B10000010000000000000024 /* Staging.xcconfig */; buildSettings = { ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; DEFINES_MODULE = YES; ENABLE_PREVIEWS = YES; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = StockWatcher/Info.plist; IPHONEOS_DEPLOYMENT_TARGET = 17.0; PRODUCT_BUNDLE_IDENTIFIER = com.stockwatcher.app; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_EMIT_LOC_STRINGS = YES; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2"; }; name = Staging; };
+		F40000010000000000000003 /* Test Debug */ = {isa = XCBuildConfiguration; buildSettings = { BUNDLE_LOADER = "$(TEST_HOST)"; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; GENERATE_INFOPLIST_FILE = YES; IPHONEOS_DEPLOYMENT_TARGET = 17.0; PRODUCT_BUNDLE_IDENTIFIER = com.stockwatcher.app.tests; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_VERSION = 5.0; TEST_HOST = "$(BUILT_PRODUCTS_DIR)/StockWatcher.app/StockWatcher"; }; name = Debug; };
+		F40000010000000000000004 /* Test Release */ = {isa = XCBuildConfiguration; buildSettings = { BUNDLE_LOADER = "$(TEST_HOST)"; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; GENERATE_INFOPLIST_FILE = YES; IPHONEOS_DEPLOYMENT_TARGET = 17.0; PRODUCT_BUNDLE_IDENTIFIER = com.stockwatcher.app.tests; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_VERSION = 5.0; TEST_HOST = "$(BUILT_PRODUCTS_DIR)/StockWatcher.app/StockWatcher"; }; name = Release; };
+		F40000010000000000000009 /* Test Staging */ = {isa = XCBuildConfiguration; buildSettings = { BUNDLE_LOADER = "$(TEST_HOST)"; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; GENERATE_INFOPLIST_FILE = YES; IPHONEOS_DEPLOYMENT_TARGET = 17.0; PRODUCT_BUNDLE_IDENTIFIER = com.stockwatcher.app.tests; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_VERSION = 5.0; TEST_HOST = "$(BUILT_PRODUCTS_DIR)/StockWatcher.app/StockWatcher"; }; name = Staging; };
+		F40000010000000000000005 /* Project Debug */ = {isa = XCBuildConfiguration; buildSettings = { ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; CLANG_ENABLE_OBJC_ARC = YES; SWIFT_VERSION = 5.0; }; name = Debug; };
+		F40000010000000000000006 /* Project Release */ = {isa = XCBuildConfiguration; buildSettings = { ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; CLANG_ENABLE_OBJC_ARC = YES; SWIFT_VERSION = 5.0; }; name = Release; };
+		F40000010000000000000008 /* Project Staging */ = {isa = XCBuildConfiguration; buildSettings = { ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; CLANG_ENABLE_OBJC_ARC = YES; SWIFT_VERSION = 5.0; }; name = Staging; };
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		F20000010000000000000001 /* Build configuration list for StockWatcher */ = {isa = XCConfigurationList; buildConfigurations = (F40000010000000000000001, F40000010000000000000002, F40000010000000000000007,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		F20000010000000000000002 /* Build configuration list for StockWatcherTests */ = {isa = XCConfigurationList; buildConfigurations = (F40000010000000000000003, F40000010000000000000004, F40000010000000000000009,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		F20000010000000000000003 /* Build configuration list for PBXProject */ = {isa = XCConfigurationList; buildConfigurations = (F40000010000000000000005, F40000010000000000000006, F40000010000000000000008,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		C20000010000000000000001 /* XCRemoteSwiftPackageReference "supabase-swift" */ = {isa = XCRemoteSwiftPackageReference; repositoryURL = "https://github.com/supabase/supabase-swift.git"; requirement = { kind = upToNextMajorVersion; minimumVersion = 2.0.0; }; };
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		C10000010000000000000001 /* Supabase */ = {isa = XCSwiftPackageProductDependency; package = C20000010000000000000001 /* XCRemoteSwiftPackageReference "supabase-swift" */; productName = Supabase; };
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = A20000010000000000000001 /* Project object */;
+}

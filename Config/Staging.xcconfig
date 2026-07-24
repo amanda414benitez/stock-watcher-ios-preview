@@ -1,0 +1,7 @@
+// Configure these values in the staging environment or CI secret store.
+SUPABASE_URL = https://your-staging-project.supabase.co
+SUPABASE_PUBLISHABLE_KEY = your-staging-publishable-key
+BACKEND_BASE_URL = https://staging.your-stock-watcher-domain.example
+
+// Optional untracked overrides for local staging builds.
+#include? "Local.xcconfig"

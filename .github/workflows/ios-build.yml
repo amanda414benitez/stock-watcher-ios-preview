@@ -1,0 +1,86 @@
+name: Stock Watcher iOS build
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  simulator-build-and-test:
+    name: Build and test on iOS Simulator
+    runs-on: macos-15
+    timeout-minutes: 30
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Show Apple toolchain
+        run: |
+          xcodebuild -version
+          xcrun simctl list runtimes
+
+      - name: Resolve Swift packages
+        run: xcodebuild -resolvePackageDependencies -project StockWatcher.xcodeproj -scheme StockWatcher
+
+      - name: Select an available iPhone simulator
+        id: simulator
+        shell: bash
+        run: |
+          simulator_id="$(xcrun simctl list devices available | awk -F '[()]' '/iPhone/{print $2; exit}')"
+          if [ -z "$simulator_id" ]; then
+            echo "No available iPhone simulator was found on this runner." >&2
+            exit 1
+          fi
+          echo "simulator_id=$simulator_id" >> "$GITHUB_OUTPUT"
+          echo "Using simulator $simulator_id"
+
+      - name: Build and run unit tests
+        run: |
+          xcodebuild test \
+            -project StockWatcher.xcodeproj \
+            -scheme StockWatcher \
+            -configuration Debug \
+            -sdk iphonesimulator \
+            -destination "platform=iOS Simulator,id=${{ steps.simulator.outputs.simulator_id }}" \
+            -derivedDataPath DerivedDataCI \
+            -parallel-testing-enabled NO \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CI_PREVIEW_MODE=YES
+
+      - name: Launch native preview and capture screenshots
+        if: ${{ success() }}
+        shell: bash
+        run: |
+          simulator_id="${{ steps.simulator.outputs.simulator_id }}"
+          app_path="$GITHUB_WORKSPACE/DerivedDataCI/Build/Products/Debug-iphonesimulator/StockWatcher.app"
+          mkdir -p PreviewScreenshots
+
+          xcrun simctl boot "$simulator_id" 2>/dev/null || true
+          xcrun simctl bootstatus "$simulator_id" -b
+          xcrun simctl install "$simulator_id" "$app_path"
+
+          xcrun simctl launch "$simulator_id" com.stockwatcher.app --args -preview-screen auth
+          sleep 3
+          xcrun simctl io "$simulator_id" screenshot PreviewScreenshots/stock-watcher-auth.png
+
+          xcrun simctl terminate "$simulator_id" com.stockwatcher.app 2>/dev/null || true
+          xcrun simctl launch "$simulator_id" com.stockwatcher.app --args -preview-screen dashboard
+          sleep 3
+          xcrun simctl io "$simulator_id" screenshot PreviewScreenshots/stock-watcher-dashboard.png
+
+      - name: Upload simulator previews, app, and test logs
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: stock-watcher-ios-previews-${{ github.run_number }}
+          path: |
+            PreviewScreenshots/*.png
+            DerivedDataCI/Build/Products/Debug-iphonesimulator/StockWatcher.app
+            DerivedDataCI/Logs/Test
+          if-no-files-found: warn

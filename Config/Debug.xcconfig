@@ -1,0 +1,7 @@
+// Copy the values below into a local, untracked configuration for development.
+SUPABASE_URL = https://your-project.supabase.co
+SUPABASE_PUBLISHABLE_KEY = your-publishable-key
+BACKEND_BASE_URL = https://your-stock-watcher-domain.example
+
+// Optional untracked overrides for local development.
+#include? "Local.xcconfig"

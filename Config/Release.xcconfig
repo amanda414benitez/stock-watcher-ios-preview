@@ -1,0 +1,7 @@
+// Configure these values in the release environment or CI secret store.
+SUPABASE_URL = https://your-project.supabase.co
+SUPABASE_PUBLISHABLE_KEY = your-publishable-key
+BACKEND_BASE_URL = https://your-stock-watcher-domain.example
+
+// Optional untracked overrides for local or CI release builds.
+#include? "Local.xcconfig"
