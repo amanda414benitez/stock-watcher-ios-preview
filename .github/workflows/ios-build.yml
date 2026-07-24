@@ -49,6 +49,7 @@ jobs:
             -destination "platform=iOS Simulator,id=${{ steps.simulator.outputs.simulator_id }}" \
             -derivedDataPath DerivedDataCI \
             -parallel-testing-enabled NO \
+            EXCLUDED_ARCHS="x86_64" \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CI_PREVIEW_MODE=YES
