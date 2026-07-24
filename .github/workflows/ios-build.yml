@@ -46,7 +46,6 @@ jobs:
             -scheme StockWatcher \
             -configuration Debug \
             -sdk iphonesimulator \
-            -arch arm64 \
             -destination "platform=iOS Simulator,id=${{ steps.simulator.outputs.simulator_id }}" \
             -derivedDataPath DerivedDataCI \
             -parallel-testing-enabled NO \
