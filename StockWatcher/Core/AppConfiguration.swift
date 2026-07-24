@@ -26,7 +26,7 @@ struct AppConfiguration: Sendable {
     }
 
     static let preview = AppConfiguration(
-        supabaseURL: URL(string: "https://preview.supabase.co")!,
+        supabaseURL: URL(string: "https://zgxufwtldpxflteecjzl.supabase.co")!,
         supabasePublishableKey: "preview-publishable-key",
         backendBaseURL: URL(string: "https://preview.stockwatcher.example")!
     )

@@ -5,7 +5,8 @@ struct StockWatcherApp: App {
     @State private var store: WorkspaceStore
 
     init() {
-        let configuration = AppConfiguration.fromBundle() ?? .preview
+        let isCIPreview = Bundle.main.object(forInfoDictionaryKey: "CI_PREVIEW_MODE") as? String == "YES"
+        let configuration = isCIPreview ? .preview : (AppConfiguration.fromBundle() ?? .preview)
         _store = State(initialValue: WorkspaceStore(configuration: configuration))
     }
 
