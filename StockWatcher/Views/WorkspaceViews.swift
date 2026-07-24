@@ -29,7 +29,7 @@ struct HoldingsView: View {
                                 Text("P&L")
                                 Spacer()
                                 PositiveNegativeText(value: store.display(holding.gain, currency: holding.currency), currency: store.displayCurrency.rawValue)
-                                Text("\(holding.gainPercent.formatted(.number.precision(.fractionLength(2)))%)").font(.caption).foregroundStyle(holding.gain >= 0 ? AppTheme.green : AppTheme.red)
+                                Text("\(holding.gainPercent.formatted(.number.precision(.fractionLength(2))))%").font(.caption).foregroundStyle(holding.gain >= 0 ? AppTheme.green : AppTheme.red)
                             }
                             ProgressView(value: holding.marketValue > 0 ? NSDecimalNumber(decimal: holding.marketValue).doubleValue / max(NSDecimalNumber(decimal: store.portfolioValue).doubleValue, 1) : 0)
                                 .tint(AppTheme.teal)

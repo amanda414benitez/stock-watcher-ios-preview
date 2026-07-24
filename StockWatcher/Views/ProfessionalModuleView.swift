@@ -156,7 +156,7 @@ struct ProfessionalModuleView: View {
                 TextField("Notes", text: $secondaryValue)
                 Button("Add event") { Task { await store.addEarnings(symbol: textValue, date: date, estimatedEPS: Double(amount), actualEPS: nil, notes: secondaryValue); textValue = ""; secondaryValue = "" } }.buttonStyle(.borderedProminent).tint(AppTheme.forest)
             }.stockWatcherCard()
-            ForEach(store.earnings) { item in RecordRow(title: "\(item.symbol) · \(item.eventDate)", detail: "Estimate \(item.estimatedEPS.map(String.init) ?? "—") · \(item.notes)") { Task { await store.deleteRecord(table: "earnings_events", id: item.id) } } }
+            ForEach(store.earnings) { item in RecordRow(title: "\(item.symbol) · \(item.eventDate)", detail: "Estimate \(item.estimatedEPS.map { String($0) } ?? "—") · \(item.notes)") { Task { await store.deleteRecord(table: "earnings_events", id: item.id) } } }
         }
     }
 
