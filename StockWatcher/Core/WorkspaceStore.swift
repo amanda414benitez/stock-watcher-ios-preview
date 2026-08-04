@@ -513,7 +513,8 @@ final class WorkspaceStore {
         defer { isSaving = false }
         do {
             let response = try await marketClient.placeOrder(environment: environment, symbol: symbol, side: side, quantity: quantity, orderType: orderType, limitPrice: limitPrice, confirm: confirm)
-            noticeMessage = "Order submitted to Alpaca with status \(response.order.status ?? \"accepted\"). Check Alpaca for final execution, then record the filled trade in Transactions."
+            let orderStatus = response.order.status ?? "accepted"
+            noticeMessage = "Order submitted to Alpaca with status \(orderStatus). Check Alpaca for final execution, then record the filled trade in Transactions."
             return response
         } catch {
             errorMessage = error.localizedDescription
