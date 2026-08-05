@@ -44,9 +44,9 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
-		F70000010000000000000001 /* PBXContainerItemProxy */ = {isa = PBXContainerItemProxy; containerPortal = A20000010000000000000001 /* Project object */; proxyType = 1; remoteGlobalID = F10000010000000000000001 /* StockWatcher */; remoteInfo = StockWatcher; };
-		F90000010000000000000001 /* ReadingLog target proxy */ = {isa = PBXContainerItemProxy; containerPortal = A20000010000000000000001 /* Project object */; proxyType = 1; remoteGlobalID = F50000010000000000000001 /* ReadingLog */; remoteInfo = ReadingLog; };
-		F90000010000000000000002 /* PupCircle target proxy */ = {isa = PBXContainerItemProxy; containerPortal = A20000010000000000000001 /* Project object */; proxyType = 1; remoteGlobalID = F50000010000000000000002 /* PupCircle */; remoteInfo = PupCircle; };
+		F70000010000000000000001 /* PBXContainerItemProxy */ = {isa = PBXContainerItemProxy; containerPortal = E50000010000000000000001 /* Project object */; proxyType = 1; remoteGlobalID = F10000010000000000000001 /* StockWatcher */; remoteInfo = StockWatcher; };
+		F90000010000000000000001 /* ReadingLog target proxy */ = {isa = PBXContainerItemProxy; containerPortal = E50000010000000000000001 /* Project object */; proxyType = 1; remoteGlobalID = F50000010000000000000001 /* ReadingLog */; remoteInfo = ReadingLog; };
+		F90000010000000000000002 /* PupCircle target proxy */ = {isa = PBXContainerItemProxy; containerPortal = E50000010000000000000001 /* Project object */; proxyType = 1; remoteGlobalID = F50000010000000000000002 /* PupCircle */; remoteInfo = PupCircle; };
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
@@ -137,7 +137,7 @@
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
-		A20000010000000000000001 /* Project object */ = {isa = PBXProject; attributes = { LastUpgradeCheck = 1600; TargetAttributes = { F10000010000000000000001 = { CreatedOnToolsVersion = 16.0; }; F10000010000000000000002 = { CreatedOnToolsVersion = 16.0; TestTargetID = F10000010000000000000001; }; F50000010000000000000001 = { CreatedOnToolsVersion = 16.0; }; F50000010000000000000002 = { CreatedOnToolsVersion = 16.0; }; F50000010000000000000003 = { CreatedOnToolsVersion = 16.0; TestTargetID = F50000010000000000000001; }; F50000010000000000000004 = { CreatedOnToolsVersion = 16.0; TestTargetID = F50000010000000000000002; }; }; }; buildConfigurationList = F20000010000000000000003 /* Build configuration list for PBXProject */; compatibilityVersion = "Xcode 15.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, Base,); mainGroup = E10000010000000000000001; packageReferences = (C20000010000000000000001 /* XCRemoteSwiftPackageReference "supabase-swift" */,); productRefGroup = E10000010000000000000004 /* Products */; projectDirPath = ""; projectRoot = ""; targets = (F10000010000000000000001, F10000010000000000000002, F50000010000000000000001, F50000010000000000000002, F50000010000000000000003, F50000010000000000000004,); };
+		E50000010000000000000001 /* Project object */ = {isa = PBXProject; attributes = { LastUpgradeCheck = 1600; TargetAttributes = { F10000010000000000000001 = { CreatedOnToolsVersion = 16.0; }; F10000010000000000000002 = { CreatedOnToolsVersion = 16.0; TestTargetID = F10000010000000000000001; }; F50000010000000000000001 = { CreatedOnToolsVersion = 16.0; }; F50000010000000000000002 = { CreatedOnToolsVersion = 16.0; }; F50000010000000000000003 = { CreatedOnToolsVersion = 16.0; TestTargetID = F50000010000000000000001; }; F50000010000000000000004 = { CreatedOnToolsVersion = 16.0; TestTargetID = F50000010000000000000002; }; }; }; buildConfigurationList = F20000010000000000000003 /* Build configuration list for PBXProject */; compatibilityVersion = "Xcode 15.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, Base,); mainGroup = E10000010000000000000001; packageReferences = (C20000010000000000000001 /* XCRemoteSwiftPackageReference "supabase-swift" */,); productRefGroup = E10000010000000000000004 /* Products */; projectDirPath = ""; projectRoot = ""; targets = (F10000010000000000000001, F10000010000000000000002, F50000010000000000000001, F50000010000000000000002, F50000010000000000000003, F50000010000000000000004,); };
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
@@ -203,5 +203,5 @@
 		C10000010000000000000001 /* Supabase */ = {isa = XCSwiftPackageProductDependency; package = C20000010000000000000001 /* XCRemoteSwiftPackageReference "supabase-swift" */; productName = Supabase; };
 /* End XCSwiftPackageProductDependency section */
 	};
-	rootObject = A20000010000000000000001 /* Project object */;
+	rootObject = E50000010000000000000001 /* Project object */;
 }
