@@ -41,7 +41,20 @@ jobs:
           xcrun simctl list runtimes
 
       - name: Resolve Swift packages
-        run: xcodebuild -resolvePackageDependencies -project StockWatcher.xcodeproj -scheme "${{ matrix.scheme }}"
+        id: resolve-packages
+        continue-on-error: true
+        shell: bash
+        run: |
+          set +e
+          xcodebuild -resolvePackageDependencies -project StockWatcher.xcodeproj -scheme "${{ matrix.scheme }}" 2>&1 | tee resolve-packages.log
+          status=${PIPESTATUS[0]}
+          {
+            echo "### ${{ matrix.scheme }} package resolution"
+            echo '```text'
+            cat resolve-packages.log
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit "$status"
 
       - name: Select an available iPhone simulator
         id: simulator
@@ -56,7 +69,9 @@ jobs:
           echo "Using simulator $simulator_id"
 
       - name: Build and run unit tests
+        id: build-tests
         run: |
+          set -o pipefail
           xcodebuild test \
             -project StockWatcher.xcodeproj \
             -scheme "${{ matrix.scheme }}" \
@@ -68,7 +83,7 @@ jobs:
             EXCLUDED_ARCHS="x86_64" \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
-            CI_PREVIEW_MODE=YES
+            CI_PREVIEW_MODE=YES 2>&1 | tee build-tests.log
 
       - name: Launch native preview and capture screenshots
         if: ${{ success() }}
@@ -99,6 +114,8 @@ jobs:
           name: ${{ matrix.scheme }}-ios-previews-${{ github.run_number }}
           path: |
             PreviewScreenshots/${{ matrix.scheme }}/*.png
+            resolve-packages.log
+            build-tests.log
             DerivedDataCI-${{ matrix.scheme }}/Build/Products/Debug-iphonesimulator/${{ matrix.app_name }}
             DerivedDataCI-${{ matrix.scheme }}/Logs/Test
           if-no-files-found: warn
