@@ -106,8 +106,20 @@ jobs:
           app_path="$derived_data/Build/Products/Debug-iphonesimulator/${{ matrix.app_name }}"
           mkdir -p "PreviewScreenshots/${{ matrix.scheme }}"
 
+          xcrun simctl shutdown "$simulator_id" 2>/dev/null || true
           xcrun simctl boot "$simulator_id" 2>/dev/null || true
-          xcrun simctl bootstatus "$simulator_id" -b
+          for attempt in $(seq 1 90); do
+            state="$(xcrun simctl list devices | awk -v id="$simulator_id" '$0 ~ id { gsub(/[()]/, "", $NF); print $NF; exit }')"
+            if [ "$state" = "Booted" ]; then
+              break
+            fi
+            if [ "$attempt" -eq 90 ]; then
+              echo "Simulator did not reach Booted state. Current state: $state" >&2
+              xcrun simctl list devices >&2
+              exit 1
+            fi
+            sleep 2
+          done
           xcrun simctl install "$simulator_id" "$app_path"
 
           xcrun simctl launch "$simulator_id" "${{ matrix.bundle_id }}" --args -preview-screen auth
