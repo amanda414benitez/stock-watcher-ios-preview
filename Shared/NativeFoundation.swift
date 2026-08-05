@@ -41,7 +41,7 @@ struct NativePKCE: Sendable {
     }
 }
 
-enum NativeAuthState: Sendable {
+enum NativeAuthState: Equatable, Sendable {
     case loading
     case signedOut
     case signedIn(NativeUser)
