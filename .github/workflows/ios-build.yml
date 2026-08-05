@@ -71,7 +71,7 @@ jobs:
       - name: Build and run unit tests
         id: build-tests
         run: |
-          set -o pipefail
+          set +e
           xcodebuild test \
             -project StockWatcher.xcodeproj \
             -scheme "${{ matrix.scheme }}" \
@@ -84,6 +84,14 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CI_PREVIEW_MODE=YES 2>&1 | tee build-tests.log
+          status=${PIPESTATUS[0]}
+          {
+            echo "### ${{ matrix.scheme }} build and tests"
+            echo '```text'
+            cat build-tests.log
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit "$status"
 
       - name: Launch native preview and capture screenshots
         if: ${{ success() }}
