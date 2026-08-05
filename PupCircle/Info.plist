@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDisplayName</key>
+    <string>PupCircle</string>
+    <key>CFBundleIdentifier</key>
+    <string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+    <key>CFBundleName</key>
+    <string>$(PRODUCT_NAME)</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleShortVersionString</key>
+    <string>1.0</string>
+    <key>CFBundleVersion</key>
+    <string>$(CURRENT_PROJECT_VERSION)</string>
+    <key>CFBundleURLTypes</key>
+    <array>
+        <dict>
+            <key>CFBundleTypeRole</key>
+            <string>Viewer</string>
+            <key>CFBundleURLName</key>
+            <string>com.pupcircle.app</string>
+            <key>CFBundleURLSchemes</key>
+            <array><string>pupcircle</string></array>
+        </dict>
+    </array>
+    <key>PUP_CIRCLE_SUPABASE_URL</key>
+    <string>$(PUP_CIRCLE_SUPABASE_URL)</string>
+    <key>PUP_CIRCLE_SUPABASE_PUBLISHABLE_KEY</key>
+    <string>$(PUP_CIRCLE_SUPABASE_PUBLISHABLE_KEY)</string>
+    <key>PUP_CIRCLE_BACKEND_URL</key>
+    <string>$(PUP_CIRCLE_BACKEND_URL)</string>
+    <key>CI_PREVIEW_MODE</key>
+    <string>$(CI_PREVIEW_MODE)</string>
+    <key>UILaunchScreen</key>
+    <dict/>
+    <key>UISupportedInterfaceOrientations</key>
+    <array>
+        <string>UIInterfaceOrientationPortrait</string>
+        <string>UIInterfaceOrientationLandscapeLeft</string>
+        <string>UIInterfaceOrientationLandscapeRight</string>
+    </array>
+</dict>
+</plist>

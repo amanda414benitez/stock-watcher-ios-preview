@@ -1,0 +1,5 @@
+PUP_CIRCLE_SUPABASE_URL = https://wszawfcqrfkflvbnxyht.supabase.co
+PUP_CIRCLE_SUPABASE_PUBLISHABLE_KEY = preview-publishable-key
+PUP_CIRCLE_BACKEND_URL = https://puploop-dog-market.amanda414benitez.chatgpt.site
+CI_PREVIEW_MODE = YES
+#include? "Local.xcconfig"

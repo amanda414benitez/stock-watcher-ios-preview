@@ -1,4 +1,4 @@
-name: Stock Watcher iOS build
+name: Native iOS build and simulator previews
 
 on:
   push:
@@ -11,9 +11,25 @@ permissions:
 
 jobs:
   simulator-build-and-test:
-    name: Build and test on iOS Simulator
+    name: Build and preview ${{ matrix.scheme }}
     runs-on: macos-15
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - scheme: StockWatcher
+            bundle_id: com.stockwatcher.app
+            app_name: StockWatcher.app
+            preview_screen: dashboard
+          - scheme: ReadingLog
+            bundle_id: com.readinglog.app
+            app_name: ReadingLog.app
+            preview_screen: dashboard
+          - scheme: PupCircle
+            bundle_id: com.pupcircle.app
+            app_name: PupCircle.app
+            preview_screen: dashboard
 
     steps:
       - name: Check out source
@@ -25,7 +41,7 @@ jobs:
           xcrun simctl list runtimes
 
       - name: Resolve Swift packages
-        run: xcodebuild -resolvePackageDependencies -project StockWatcher.xcodeproj -scheme StockWatcher
+        run: xcodebuild -resolvePackageDependencies -project StockWatcher.xcodeproj -scheme "${{ matrix.scheme }}"
 
       - name: Select an available iPhone simulator
         id: simulator
@@ -43,11 +59,11 @@ jobs:
         run: |
           xcodebuild test \
             -project StockWatcher.xcodeproj \
-            -scheme StockWatcher \
+            -scheme "${{ matrix.scheme }}" \
             -configuration Debug \
             -sdk iphonesimulator \
             -destination "platform=iOS Simulator,id=${{ steps.simulator.outputs.simulator_id }}" \
-            -derivedDataPath DerivedDataCI \
+            -derivedDataPath "DerivedDataCI-${{ matrix.scheme }}" \
             -parallel-testing-enabled NO \
             EXCLUDED_ARCHS="x86_64" \
             CODE_SIGNING_ALLOWED=NO \
@@ -59,29 +75,30 @@ jobs:
         shell: bash
         run: |
           simulator_id="${{ steps.simulator.outputs.simulator_id }}"
-          app_path="$GITHUB_WORKSPACE/DerivedDataCI/Build/Products/Debug-iphonesimulator/StockWatcher.app"
-          mkdir -p PreviewScreenshots
+          derived_data="${GITHUB_WORKSPACE}/DerivedDataCI-${{ matrix.scheme }}"
+          app_path="$derived_data/Build/Products/Debug-iphonesimulator/${{ matrix.app_name }}"
+          mkdir -p "PreviewScreenshots/${{ matrix.scheme }}"
 
           xcrun simctl boot "$simulator_id" 2>/dev/null || true
           xcrun simctl bootstatus "$simulator_id" -b
           xcrun simctl install "$simulator_id" "$app_path"
 
-          xcrun simctl launch "$simulator_id" com.stockwatcher.app --args -preview-screen auth
+          xcrun simctl launch "$simulator_id" "${{ matrix.bundle_id }}" --args -preview-screen auth
           sleep 3
-          xcrun simctl io "$simulator_id" screenshot PreviewScreenshots/stock-watcher-auth.png
+          xcrun simctl io "$simulator_id" screenshot "PreviewScreenshots/${{ matrix.scheme }}/${{ matrix.scheme }}-auth.png"
 
-          xcrun simctl terminate "$simulator_id" com.stockwatcher.app 2>/dev/null || true
-          xcrun simctl launch "$simulator_id" com.stockwatcher.app --args -preview-screen dashboard
+          xcrun simctl terminate "$simulator_id" "${{ matrix.bundle_id }}" 2>/dev/null || true
+          xcrun simctl launch "$simulator_id" "${{ matrix.bundle_id }}" --args -preview-screen "${{ matrix.preview_screen }}"
           sleep 3
-          xcrun simctl io "$simulator_id" screenshot PreviewScreenshots/stock-watcher-dashboard.png
+          xcrun simctl io "$simulator_id" screenshot "PreviewScreenshots/${{ matrix.scheme }}/${{ matrix.scheme }}-dashboard.png"
 
       - name: Upload simulator previews, app, and test logs
         if: ${{ always() }}
         uses: actions/upload-artifact@v4
         with:
-          name: stock-watcher-ios-previews-${{ github.run_number }}
+          name: ${{ matrix.scheme }}-ios-previews-${{ github.run_number }}
           path: |
-            PreviewScreenshots/*.png
-            DerivedDataCI/Build/Products/Debug-iphonesimulator/StockWatcher.app
-            DerivedDataCI/Logs/Test
+            PreviewScreenshots/${{ matrix.scheme }}/*.png
+            DerivedDataCI-${{ matrix.scheme }}/Build/Products/Debug-iphonesimulator/${{ matrix.app_name }}
+            DerivedDataCI-${{ matrix.scheme }}/Logs/Test
           if-no-files-found: warn

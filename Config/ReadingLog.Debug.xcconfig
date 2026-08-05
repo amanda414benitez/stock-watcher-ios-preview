@@ -1,0 +1,4 @@
+READING_LOG_BACKEND_URL = https://reading-log-backend.example
+CI_PREVIEW_MODE = YES
+// Override locally in Config/Local.xcconfig when the mobile auth endpoints are deployed.
+#include? "Local.xcconfig"
