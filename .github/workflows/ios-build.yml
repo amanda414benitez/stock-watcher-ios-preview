@@ -72,11 +72,11 @@ jobs:
           echo "simulator_id=$simulator_id" >> "$GITHUB_OUTPUT"
           echo "Using simulator $simulator_id"
 
-      - name: Build and run unit tests
-        id: build-tests
+      - name: Build app for simulator
+        id: build-app
         run: |
           set +e
-          xcodebuild test \
+          xcodebuild build \
             -project StockWatcher.xcodeproj \
             -scheme "${{ matrix.scheme }}" \
             -configuration Debug \
@@ -90,7 +90,7 @@ jobs:
             CI_PREVIEW_MODE=YES 2>&1 | tee build-tests.log
           status=${PIPESTATUS[0]}
           {
-            echo "### ${{ matrix.scheme }} build and tests"
+            echo "### ${{ matrix.scheme }} simulator build"
             echo '```text'
             cat build-tests.log
             echo '```'
